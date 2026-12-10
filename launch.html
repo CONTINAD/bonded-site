@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch with a bond | Bonded</title>
+<meta name="description" content="Set your bond amount and period, then launch on pump.fun through Bonded. Preview only.">
+<meta name="theme-color" content="#E6ECE4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="./" aria-label="Bonded home"><span class="mark-seal" aria-hidden="true"></span>Bonded</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./#board">Board</a>
+      <a href="./#how">How it works</a>
+      <a href="lookup.html">Check a wallet</a>
+      <a href="./#faq">FAQ</a>
+      <a class="nav-m" href="launch.html">Launch</a>
+    </nav>
+    <a class="preview-badge" href="./#faq-live" title="Every coin, wallet and number on this site is simulated. Bonded is not live.">Preview: simulated data</a>
+    <a class="btn btn-wax nav-cta" href="launch.html" aria-current="page">Launch with a bond</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1 class="display">Put money where your mouth is.</h1>
+    <p>Pick a bond and how long it stays locked. Sell before then and it goes to your holders.</p>
+  </div>
+
+  <div class="launch">
+    <form class="launch-form" id="form" novalidate>
+      <fieldset class="step">
+        <legend><span class="step-n">1</span>The coin</legend>
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Name</label>
+            <input class="input" id="name" name="name" maxlength="32" autocomplete="off" placeholder="Tallow" required aria-describedby="name-err">
+            <p class="err" id="name-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="ticker">Ticker</label>
+            <div class="prefix"><span aria-hidden="true">$</span><input class="input" id="ticker" name="ticker" maxlength="10" autocomplete="off" placeholder="TALLOW" required spellcheck="false" aria-describedby="ticker-err"></div>
+            <p class="err" id="ticker-err" role="alert"></p>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" id="img-l">Image</span>
+          <label class="drop" for="img">
+            <span class="drop-ico" data-icon="upload"></span>
+            <span><b>Choose an image</b> or drop it here. Square, under 5 MB.</span>
+          </label>
+          <input id="img" name="img" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr" aria-labelledby="img-l">
+          <p class="err" id="img-err" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-n">2</span>The bond</legend>
+        <div class="field">
+          <label for="amount">Bond amount</label>
+          <div class="amount">
+            <input class="input amount-in" id="amount" name="amount" inputmode="decimal" value="25" aria-describedby="amount-hint amount-err">
+            <span class="amount-unit">SOL</span>
+          </div>
+          <input type="range" id="amount-range" min="1" max="100" step="0.5" value="25" aria-label="Bond amount slider">
+          <div class="chips" role="group" aria-label="Quick amounts">
+            <button type="button" class="chip" data-amt="5">5 SOL</button>
+            <button type="button" class="chip" data-amt="10">10 SOL</button>
+            <button type="button" class="chip" data-amt="25">25 SOL</button>
+            <button type="button" class="chip" data-amt="50">50 SOL</button>
+          </div>
+          <p class="hint" id="amount-hint">Minimum 1 SOL. Bigger bonds sort higher on the board.</p>
+          <p class="err" id="amount-err" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <span class="label" id="period-l">Bond period</span>
+          <div class="seg" role="radiogroup" aria-labelledby="period-l">
+            <label><input type="radio" name="period" value="3"><span>3 days</span></label>
+            <label><input type="radio" name="period" value="7" checked><span>7 days</span></label>
+            <label><input type="radio" name="period" value="14"><span>14 days</span></label>
+            <label><input type="radio" name="period" value="30"><span>30 days</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-n">3</span>The promise</legend>
+        <p class="promise" id="promise">If your dev wallet sells before Dec 17, 25.00 SOL is split among your holders. Hold until then and it comes back to you, plus a Bonded badge.</p>
+        <dl class="costs">
+          <div><dt>Bond, locked in escrow</dt><dd id="c-bond">25.00 SOL</dd></div>
+          <div><dt>Returned to you if you hold</dt><dd id="c-back">25.00 SOL</dd></div>
+          <div><dt>pump.fun create fee</dt><dd>pump.fun&rsquo;s standard fee</dd></div>
+          <div><dt>Bonded fee, buys back $BOND</dt><dd>Set before launch</dd></div>
+        </dl>
+        <label class="check">
+          <input type="checkbox" id="agree" required>
+          <span>I understand a sell from my wallet, or from a wallet I send tokens or SOL to, slashes the bond.</span>
+        </label>
+        <p class="err" id="agree-err" role="alert"></p>
+        <button class="btn btn-wax btn-lg" type="submit" data-icon="lock">Lock bond and launch</button>
+      </fieldset>
+    </form>
+
+    <aside class="launch-preview" aria-label="Certificate preview">
+      <article class="feature preview-cert" data-state="holding">
+        <div class="feature-top">
+          <div class="rosette" id="p-rosette"></div>
+          <div class="f-id">
+            <h2 class="f-name" id="p-name">Your coin</h2>
+            <p class="f-tk"><span id="p-tk">$TICKER</span> <span class="f-serial">No. pending</span></p>
+          </div>
+          <div class="f-bond">
+            <p class="f-amt"><span id="p-amt">25.00</span> <small>SOL</small></p>
+            <p class="f-amt-label">bond in escrow</p>
+          </div>
+        </div>
+        <div class="preview-seal">
+          <div class="seal-wrap" id="p-seal"></div>
+          <p class="seal-caption">Sealed until <b id="p-until">Dec 17</b></p>
+        </div>
+        <div class="f-status" data-state="holding"><span class="f-status-k">Dev wallet</span><span class="f-status-v">Holding 100% of allocation</span></div>
+      </article>
+      <p class="preview-note">This is how your coin shows on the board.</p>
+    </aside>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <div class="dlg">
+    <h2 id="dlg-h">Not live yet</h2>
+    <p>Bonded is a preview. No wallet was connected, nothing was locked and no token was created. When launches open, this button will ask your wallet to sign the bond and the pump.fun create in one transaction.</p>
+    <form method="dialog"><button class="btn btn-ink" value="close">Back to the form</button></form>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="mark" href="./"><span class="mark-seal" aria-hidden="true"></span>Bonded</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./#board">Board</a><a href="launch.html">Launch</a><a href="lookup.html">Check a wallet</a><a href="./#faq">FAQ</a>
+    </nav>
+    <p class="foot-note">Preview build with simulated data. Not live, not financial advice.</p>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/launch.js"></script>
+</body>
+</html>

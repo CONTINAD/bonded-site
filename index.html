@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonded: devs post a bond, rugs pay holders</title>
+<meta name="description" content="A pump.fun launchpad where the dev locks a SOL bond. Sell inside the bond period and it is split among holders.">
+<meta name="theme-color" content="#E6ECE4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="home">
+<a class="skip" href="#board">Skip to the board</a>
+<div class="paper-clip" aria-hidden="true"><div class="paper-rosette"></div></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="./" aria-label="Bonded home"><span class="mark-seal" aria-hidden="true"></span>Bonded</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#board">Board</a>
+      <a href="#how">How it works</a>
+      <a href="lookup.html">Check a wallet</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-m" href="launch.html">Launch</a>
+    </nav>
+    <a class="preview-badge" href="#faq-live" title="Every coin, wallet and number on this site is simulated. Bonded is not live.">Preview: simulated data</a>
+    <a class="btn btn-wax nav-cta" href="launch.html">Launch with a bond</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="h1">
+    <div class="hero-head">
+      <h1 id="h1" class="display">Rug, and the holders get&nbsp;paid.</h1>
+      <div class="hero-side">
+        <p class="lede">Devs lock SOL at launch. Sell early and it splits to holders.</p>
+        <div class="actions">
+          <a class="btn btn-wax" href="launch.html">Launch with a bond</a>
+          <a class="btn btn-ghost" href="lookup.html" data-icon="wallet">Check my wallet</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-grid" id="board">
+      <!-- featured certificate: the signature moment -->
+      <article class="feature" id="feature" aria-live="polite">
+        <div class="feature-top">
+          <div class="rosette" id="f-rosette"></div>
+          <div class="f-id">
+            <h2 class="f-name" id="f-name">Tallow</h2>
+            <p class="f-tk"><span id="f-tk">$TALLOW</span> <span class="f-serial">No. <span id="f-serial">00184</span></span></p>
+          </div>
+          <div class="f-bond">
+            <p class="f-amt"><span id="f-amt">25.00</span> <small>SOL</small></p>
+            <p class="f-amt-label">bond in escrow</p>
+          </div>
+        </div>
+
+        <div class="feature-body">
+          <div class="seal-stage">
+            <div class="seal-wrap" id="f-seal"></div>
+            <p class="seal-caption" id="f-caption">Sealed until <span id="f-until">Dec 17</span></p>
+          </div>
+          <div class="f-holders">
+            <div class="f-status" id="f-status" data-state="holding">
+              <span class="f-status-k">Dev wallet</span>
+              <span class="f-status-v" id="f-status-v">Holding 100% of allocation</span>
+            </div>
+            <div class="f-clock" id="f-clock"><span data-icon="clock"></span><span id="f-clock-t">Releases in <b id="f-count">6d 04:12:09</b></span></div>
+            <table class="holders">
+              <caption class="sr">Top holders and what they receive if the bond is slashed</caption>
+              <thead><tr><th scope="col">Holder</th><th scope="col" class="num">Share</th><th scope="col" class="num">Payout</th></tr></thead>
+              <tbody id="f-holders"></tbody>
+            </table>
+            <p class="f-more" id="f-more">and 412 more holders, paid by share</p>
+          </div>
+        </div>
+
+        <div class="feature-foot">
+          <p class="f-explain" id="f-explain">Watch what happens when this dev sells.</p>
+          <button class="btn btn-ink btn-sm" id="f-replay" type="button" data-icon="replay">Run it again</button>
+        </div>
+      </article>
+
+      <section class="board" aria-labelledby="board-h">
+        <div class="board-head">
+          <h2 id="board-h" class="board-title">Live bonds</h2>
+          <div class="tabs" role="group" aria-label="Filter bonds">
+            <button aria-pressed="true" data-filter="all">All</button>
+            <button aria-pressed="false" data-filter="holding">Holding</button>
+            <button aria-pressed="false" data-filter="released">Bonded</button>
+            <button aria-pressed="false" data-filter="slashed">Slashed</button>
+          </div>
+        </div>
+        <div class="totals" id="totals"></div>
+        <div class="certs" id="certs"></div>
+        <button class="btn btn-ghost more" id="more" type="button">Show more bonds</button>
+      </section>
+    </div>
+  </section>
+
+  <section class="how wrap" id="how" aria-labelledby="how-h">
+    <div class="how-intro">
+      <h2 id="how-h" class="h2">One bond, two endings.</h2>
+      <p>The dev picks the size and the length. The bond sits in escrow the whole time, and anyone can check it.</p>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-step">
+        <span class="tl-n">1</span>
+        <h3>Launch and lock</h3>
+        <p>The dev launches on pump.fun through Bonded and locks SOL in escrow. Default: 7 days.</p>
+      </li>
+      <li class="tl-step">
+        <span class="tl-n">2</span>
+        <h3>The bond period</h3>
+        <p>The coin trades as normal. Bonded watches the dev wallet and any wallet it funds.</p>
+      </li>
+      <li class="tl-end tl-hold">
+        <span class="tl-n">3a</span>
+        <h3>Dev holds</h3>
+        <p>The bond goes back to the dev. The coin keeps a Bonded badge for good.</p>
+      </li>
+      <li class="tl-end tl-sell">
+        <span class="tl-n">3b</span>
+        <h3>Dev sells</h3>
+        <p>The bond is slashed and split among holders by how much they hold.</p>
+      </li>
+    </ol>
+
+    <div class="math">
+      <div class="math-copy">
+        <h3 class="h3">The payout math</h3>
+        <p>Your cut is your share of the eligible supply. The dev, their linked wallets and the bonding curve don’t count.</p>
+      </div>
+      <div class="math-eq" aria-label="Example: 25 SOL bond times 2% share equals 0.50 SOL">
+        <div><span class="eq-v">25 SOL</span><span class="eq-k">bond</span></div>
+        <span class="eq-op" aria-hidden="true">&times;</span>
+        <div><span class="eq-v">2.0%</span><span class="eq-k">your share</span></div>
+        <span class="eq-op" aria-hidden="true">=</span>
+        <div class="eq-out"><span class="eq-v">0.50 SOL</span><span class="eq-k">to your wallet</span></div>
+      </div>
+    </div>
+
+    <p class="buyback"><span class="buyback-seal" aria-hidden="true"></span>Platform fees buy back $BOND. No bond is ever used to pay fees.</p>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" class="h2">Questions</h2>
+    <div class="faq-list">
+      <details id="faq-live" open>
+        <summary>Is Bonded live?</summary>
+        <p>No. This is a preview. Every coin, wallet and payout on this site is simulated. No contract is deployed, and nothing here can hold or move money.</p>
+      </details>
+      <details>
+        <summary>What counts as the dev selling?</summary>
+        <p>Any sale from the launch wallet during the bond period, or from wallets it sent tokens or SOL to. Moving tokens to a fresh wallet doesn’t get around it.</p>
+      </details>
+      <details>
+        <summary>Who gets paid if the bond is slashed?</summary>
+        <p>Every holder at the moment of the sale, by share of eligible supply. The dev, linked wallets and the bonding curve are left out.</p>
+      </details>
+      <details>
+        <summary>Can the dev pick the bond?</summary>
+        <p>Yes. Any amount from 1 SOL, for 3, 7, 14 or 30 days.</p>
+      </details>
+      <details>
+        <summary>Does a bond stop every rug?</summary>
+        <p>No. It makes rugging cost the dev real money and pays holders back some of the loss. Read the coin, not just the badge.</p>
+      </details>
+      <details>
+        <summary>What is $BOND?</summary>
+        <p>The platform token. Launch and trading fees buy it back. It has no claim on any bond in escrow.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="mark" href="./"><span class="mark-seal" aria-hidden="true"></span>Bonded</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#board">Board</a>
+      <a href="launch.html">Launch</a>
+      <a href="lookup.html">Check a wallet</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="foot-note">Preview build with simulated data. Not live, not financial advice.</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

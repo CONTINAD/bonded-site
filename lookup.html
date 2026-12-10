@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a wallet | Bonded</title>
+<meta name="description" content="Paste a Solana wallet to see the bonds behind your coins and any payouts owed. Preview with simulated data.">
+<meta name="theme-color" content="#E6ECE4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#wallet">Skip to the wallet field</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="./" aria-label="Bonded home"><span class="mark-seal" aria-hidden="true"></span>Bonded</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./#board">Board</a>
+      <a href="./#how">How it works</a>
+      <a href="lookup.html" aria-current="page">Check a wallet</a>
+      <a href="./#faq">FAQ</a>
+      <a class="nav-m" href="launch.html">Launch</a>
+    </nav>
+    <a class="preview-badge" href="./#faq-live" title="Every coin, wallet and number on this site is simulated. Bonded is not live.">Preview: simulated data</a>
+    <a class="btn btn-wax nav-cta" href="launch.html">Launch with a bond</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1 class="display">What are you owed?</h1>
+    <p>Paste a Solana wallet. See every bond behind the coins it holds, and what it gets if a dev sells.</p>
+  </div>
+
+  <form class="lookup-form" id="lookup" novalidate role="search">
+    <label for="wallet" class="sr">Solana wallet address</label>
+    <div class="lookup-row">
+      <span class="lookup-ico" data-icon="search"></span>
+      <input class="input lookup-in" id="wallet" name="wallet" autocomplete="off" spellcheck="false" placeholder="Paste a wallet address" aria-describedby="wallet-err">
+      <button class="btn btn-ink" type="submit">Check wallet</button>
+    </div>
+    <p class="err" id="wallet-err" role="alert"></p>
+    <p class="hint">No wallet handy? <button type="button" class="linkish" id="sample">Use a sample wallet</button></p>
+  </form>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="owed">
+      <div class="owed-main">
+        <p class="owed-k">Owed to <span id="r-addr"></span></p>
+        <p class="owed-v"><span id="r-owed">0.000</span> <small>SOL</small></p>
+        <p class="owed-sub" id="r-owed-sub"></p>
+      </div>
+      <dl class="owed-side">
+        <div><dt>Coins with a bond</dt><dd id="r-count">0</dd></div>
+        <div><dt>At stake if devs sell</dt><dd id="r-stake">0 SOL</dd></div>
+      </dl>
+      <div class="owed-act">
+        <button class="btn btn-wax" type="button" disabled aria-describedby="claim-note">Claim payouts</button>
+        <p class="hint" id="claim-note">Claims open at launch. Nothing here is real yet.</p>
+      </div>
+    </div>
+
+    <table class="positions">
+      <caption class="sr">Your positions in bonded coins</caption>
+      <thead>
+        <tr><th scope="col">Coin</th><th scope="col" class="num">Your share</th><th scope="col" class="num">Bond</th><th scope="col">Status</th><th scope="col" class="num">Your payout</th></tr>
+      </thead>
+      <tbody id="r-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="results-empty" id="empty" hidden>
+    <p>This wallet holds no coins launched through Bonded. Find one on the <a href="./#board">board</a>.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="mark" href="./"><span class="mark-seal" aria-hidden="true"></span>Bonded</a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./#board">Board</a><a href="launch.html">Launch</a><a href="lookup.html">Check a wallet</a><a href="./#faq">FAQ</a>
+    </nav>
+    <p class="foot-note">Preview build with simulated data. Not live, not financial advice.</p>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/lookup.js"></script>
+</body>
+</html>
